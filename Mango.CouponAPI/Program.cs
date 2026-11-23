@@ -1,6 +1,8 @@
 using Mango.CouponAPI.Data;
 using Scalar.AspNetCore;
 using Microsoft.EntityFrameworkCore;
+using Mango.CouponAPI.Models.Dtos;
+using Mango.CouponAPI.Models;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(o =>
+{
+    o.CreateMap<CouponDto, Coupon>().ReverseMap();
+});
+
 
 var app = builder.Build();
 
