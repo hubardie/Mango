@@ -26,4 +26,8 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Mango.Services.Shared\Mango.Services.Shared.csproj" />
+  </ItemGroup>
+
 </Project>

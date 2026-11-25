@@ -3,14 +3,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Mango.CouponAPI.Models;
 using Mango.CouponAPI.Data;
+using AutoMapper;
+using Mango.Services.Shared.Models;
 
 public class CouponAPIController : Controller
 {
     private readonly ApplicationDbContext _context;
+    private ResponseDto _response;
+    private IMapper _mapper;
 
-    public CouponAPIController(ApplicationDbContext context)
+    public CouponAPIController(ApplicationDbContext context, ResponseDto response, IMapper mapper)
     {
         _context = context;
+        _response = response;
+        _mapper = mapper;
     }
 
     // GET: COUPONS
