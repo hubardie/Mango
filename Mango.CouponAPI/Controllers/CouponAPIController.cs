@@ -22,7 +22,18 @@ public class CouponAPIController : Controller
     // GET: COUPONS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Coupons.ToListAsync());
+        try
+        {
+            var list = await _context.Coupons.ToListAsync();
+            _response.Result = list;
+        }
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+        }
+
+
+        return View(_response);
     }
 
     // GET: COUPONS/Details/5
