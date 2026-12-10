@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Mango.Services.Shared.Models
+﻿namespace Mango.Services.Shared.Models
 {
     public class ResponseDto
     {
