@@ -2,98 +2,151 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Mango.CouponAPI.Models;
 using Mango.CouponAPI.Data;
+using Mango.Services.Shared.Models;
+using AutoMapper;
+using Mango.CouponAPI.Models.Dtos;
 
 [Route("api/[controller]")]
 [ApiController]
 public class CouponAPIController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
-    public CouponAPIController(ApplicationDbContext context)
+    private readonly ResponseDto _response;
+    private readonly IMapper _mapper;
+
+    public CouponAPIController(ApplicationDbContext context, IMapper mapper)
     {
         _context = context;
+        _mapper = mapper;
+        _response = new ResponseDto();
     }
 
     // GET: api/Coupon
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Coupon>>> GetCoupon()
+    public async Task<ActionResult<ResponseDto>> GetAllCoupons()
     {
-        return await _context.Coupons.ToListAsync();
+        try
+        {
+            IEnumerable<Coupon> coupons = await _context.Coupons.ToListAsync();
+            _response.Result = _mapper.Map<IEnumerable<CouponDto>>(coupons);
+        }
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
+        }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+
+        return Ok(_response);
     }
 
     // GET: api/Coupon/5
-    [HttpGet("{couponid}")]
-    public async Task<ActionResult<Coupon>> GetCoupon(int couponid)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<Coupon>> GetCouponById(int id)
     {
-        var coupon = await _context.Coupons.FindAsync(couponid);
-
-        if (coupon == null)
+        try
         {
-            return NotFound();
+            var objCoupon = await _context.Coupons.FindAsync(id);
+            _response.Result = _mapper.Map<CouponDto>(objCoupon);
         }
-
-        return coupon;
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
+        }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+        return Ok(_response);
     }
 
     // PUT: api/Coupon/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{couponid}")]
-    public async Task<IActionResult> PutCoupon(int? couponid, Coupon coupon)
+    [HttpPut]
+    public async Task<IActionResult<ResponseDto>> UpdateCoupon([FromBody]CouponDto couponDto)
     {
-        if (couponid != coupon.CouponId)
-        {
-            return BadRequest();
-        }
-
-        _context.Entry(coupon).State = EntityState.Modified;
-
         try
         {
+            Coupon obj = _mapper.Map<Coupon>(couponDto);
+            if (obj.CouponId == 0) // if you pass 0 as couponId, it will add a new coupon
+            {
+                _response.IsSuccess = false;
+                _response.ErrorMessages = "CouponId is required for update.";
+                return BadRequest(_response);
+            }
+            _context.Coupons.Update(obj);
             await _context.SaveChangesAsync();
+            _response.Result = _mapper.Map<CouponDto>(obj);
         }
-        catch (DbUpdateConcurrencyException)
+        catch (Exception ex)
         {
-            if (!CouponExists(couponid))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
         }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+        return Ok(_response);
 
-        return NoContent();
+
+      
     }
 
     // POST: api/Coupon
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Coupon>> PostCoupon(Coupon coupon)
+    public async Task<ActionResult<Coupon>> CreateCoupon([FromBody] CouponDto couponDto)
     {
-        _context.Coupons.Add(coupon);
-        await _context.SaveChangesAsync();
+        try
+        {
+            Coupon obj = _mapper.Map<Coupon>(couponDto);
+            _context.Coupons.Add(obj);
+            await _context.SaveChangesAsync();
+            _response.Result = _mapper.Map<CouponDto>(obj);
+        }
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
+        }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+        return Ok(_response);
 
-        return CreatedAtAction("GetCoupon", new { couponid = coupon.CouponId }, coupon);
     }
 
     // DELETE: api/Coupon/5
-    [HttpDelete("{couponid}")]
-    public async Task<IActionResult> DeleteCoupon(int? couponid)
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteCoupon(int id)
     {
-        var coupon = await _context.Coupons.FindAsync(couponid);
-        if (coupon == null)
-        {
-            return NotFound();
+        try
+        { 
+        var coupon = await _context.Coupons.FindAsync(id);
+            if (coupon == null)
+            { 
+                _response.IsSuccess = false;
+                _response.ErrorMessages = "Coupon not found.";
+                return NotFound(_response);
+            }
+            _context.Coupons.Remove(coupon);
+            await _context.SaveChangesAsync();
         }
-
-        _context.Coupons.Remove(coupon);
-        await _context.SaveChangesAsync();
-
-        return NoContent();
-    }
-
-    private bool CouponExists(int? couponid)
-    {
-        return _context.Coupons.Any(e => e.CouponId == couponid);
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
+        }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+        return Ok(_response);
     }
 }
