@@ -1,7 +1,10 @@
 ﻿namespace Mango.Web.Utility
 {
-    public static class SD
+    public static class SD // Static Details
     {
+        public static string CouponAPIBase { get; set; } 
+
+
         public enum ApiType
         {
             GET,
