@@ -1,4 +1,6 @@
-﻿namespace Mango.Web.Services.IServices
+﻿using Mango.Web.Models;
+
+namespace Mango.Web.Services.IServices
 {
     public interface IBaseService
     {
