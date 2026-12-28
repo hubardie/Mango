@@ -21,6 +21,10 @@ namespace Mango.Web.Controllers
             {
                 list = responseDto.GetResult<List<CouponDto>>();
             }
+            else 
+            {
+                TempData["error"] = responseDto?.ErrorMessages;
+            }
             return View(list);
         }
         public async Task<IActionResult> CouponCreate()
