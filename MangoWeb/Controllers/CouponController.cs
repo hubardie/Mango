@@ -12,15 +12,16 @@ namespace Mango.Web.Controllers
         public CouponController(ICouponService couponService)
         {
             _couponService = couponService;
-        }
+        }           
         public async Task<IActionResult> CouponIndex()
         {
+            List<CouponDto>? list = new();
             ResponseDto responseDto = await _couponService.GetAllCouponsAsync();
             if (responseDto != null && responseDto.IsSuccess)
             {
-                List<CouponDto>? list = JsonConvert.DeserializeObject<List<CouponDto>>(Convert.ToString(responseDto.Result)!);
+                list = responseDto.GetResult<List<CouponDto>>();
             }
-            return View();
+            return View(list);
         }
         public async Task<IActionResult> CouponCreate()
         {

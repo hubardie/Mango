@@ -18,7 +18,7 @@ namespace Mango.Web.Services
             {
                 ApiType = SD.ApiType.POST,
                 Data = couponDto,
-                Url = SD.CouponAPIBase + "/api/coupons"
+                Url = SD.CouponAPIBase + "api/coupons"
             });
         }
 
@@ -27,7 +27,7 @@ namespace Mango.Web.Services
             return await _baseService.SendAsync(new RequestDto()
             {
                 ApiType = SD.ApiType.DELETE,
-                Url = SD.CouponAPIBase + "/api/coupons/" + id
+                Url = SD.CouponAPIBase + "api/coupons/" + id
             });
         }
 
@@ -36,7 +36,7 @@ namespace Mango.Web.Services
             return await _baseService.SendAsync(new RequestDto()
             {
                 ApiType = SD.ApiType.GET,
-                Url = SD.CouponAPIBase + "/api/coupons"
+                Url = SD.CouponAPIBase + "api/coupons"
             });
         }
 
@@ -45,7 +45,7 @@ namespace Mango.Web.Services
             return await _baseService.SendAsync(new RequestDto()
             {
                 ApiType = SD.ApiType.GET,
-                Url = SD.CouponAPIBase + "/api/coupons/GetByCode/" + couponCode 
+                Url = SD.CouponAPIBase + "api/coupons/GetByCode/" + couponCode 
             });
         }
 
@@ -54,7 +54,7 @@ namespace Mango.Web.Services
             return await _baseService.SendAsync(new RequestDto()
             {
                 ApiType = SD.ApiType.GET,
-                Url = SD.CouponAPIBase + "/api/coupons/" + id
+                Url = SD.CouponAPIBase + "api/coupons/" + id
             });
         }
 
@@ -64,7 +64,7 @@ namespace Mango.Web.Services
             {
                 ApiType = SD.ApiType.PUT,
                 Data = couponDto,
-                Url = SD.CouponAPIBase + "/api/coupons"
+                Url = SD.CouponAPIBase + "api/coupons"
             });
         }
     }
