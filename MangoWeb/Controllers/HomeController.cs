@@ -16,12 +16,12 @@ namespace Mango.Web.Controllers
         public async Task<IActionResult> Index()
         {
             ResponseDto responseDto = await _couponService.GetAllCouponsAsync();
-            if(responseDto != null && responseDto.IsSuccess)
+            if (responseDto != null && responseDto.IsSuccess)
             {
                 List<CouponDto>? list = JsonConvert.DeserializeObject<List<CouponDto>>(Convert.ToString(responseDto.Result)!);
-     
-            }   
-                return View();
+
+            }
+            return View();
 
         }
     }
