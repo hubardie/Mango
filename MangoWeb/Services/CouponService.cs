@@ -31,7 +31,7 @@ namespace Mango.Web.Services
             });
         }
 
-        public async Task<ResponseDto?> GetAllCouponBAsync()
+        public async Task<ResponseDto?> GetAllCouponsAsync()
         {
             return await _baseService.SendAsync(new RequestDto()
             {

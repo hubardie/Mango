@@ -71,7 +71,7 @@ public class CouponAPIController : ControllerBase
         return Ok(_response);
     }
 
-    [HttpGet("GetByCode/{code:string}")]
+    [HttpGet("GetByCode/{code}")]
     public async Task<ActionResult<Coupon>> GetCouponByCode(string code)
     {
         try
