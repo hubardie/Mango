@@ -71,6 +71,32 @@ public class CouponAPIController : ControllerBase
         return Ok(_response);
     }
 
+    [HttpGet("GetByCode/{code:string}")]
+    public async Task<ActionResult<Coupon>> GetCouponByCode(string code)
+    {
+        try
+        {
+            var objCoupon = await _db.Coupons.FirstOrDefaultAsync(x=> x.CouponCode.ToLower() == code.ToLower());
+            _response.Result = _mapper.Map<CouponDto>(objCoupon);
+            if (objCoupon == null)
+            {
+                _response.IsSuccess = false;
+                _response.ErrorMessages = "Coupon not found.";
+                return NotFound(_response);
+            }
+        }
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessages = ex.Message;
+        }
+        if (!_response.IsSuccess)
+        {
+            return BadRequest(_response);
+        }
+        return Ok(_response);
+    }
+
     // PUT: api/Coupon/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut]
